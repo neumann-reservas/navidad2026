@@ -66,6 +66,9 @@
       </div>
 
       <div class="flex items-center gap-2">
+        <a href="#villancico" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">
+          🎵 Ir al Villancico
+        </a>
         <button id="btn-font-size" onclick="toggleFontSize()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition cursor-pointer">
           Letra: Normal
         </button>
@@ -161,7 +164,7 @@
         </div>
         <div class="bg-white p-4 rounded-2xl border border-emerald-200">
           <strong class="block text-emerald-700 mb-1">3. Mirar al jurado en el coro</strong>
-          En el villancico final, los 10 en media luna miran directo a la mesa del jurado e invitan con las palmas a cantar y aplaudir con ustedes.
+          En el villancico final, le dan Play al botón verde de arriba de la letra, y los 10 en media luna cantan mirando al jurado e invitando a aplaudir.
         </div>
       </div>
     </section>
@@ -198,9 +201,6 @@
       { id: 'rosy', count: '1 persona', name: 'Rosy (Coord. Académica)', area: 'Hada Madrina de Docentes', props: 'Blazer verde o chalina festiva y varita mágica con estrella dorada.' }
     ];
 
-    // =========================================================================
-    // LIBRETO FINAL ORDENADO POR ÁREAS (10 PERSONAJES · 100% RIMADO · MISMO VILLANCICO)
-    // =========================================================================
     const SCENES = [
       {
         num: 1,
@@ -492,9 +492,10 @@
       {
         num: 4,
         time: '4:10 – 5:15',
+        id: 'villancico',
         title: 'GRAN FINAL: Villancico Poético de Grupo 4',
-        area: 'Todo el Grupo 4 (10 personas) + Participación del Salón',
-        setting: 'Los 10 integrantes se alinean al frente en media luna. Cantan con la pista musical invitando al jurado a aplaudir.',
+        area: 'Todo el Grupo 4 (10 personas) + Reproductor MP3',
+        setting: 'Los 10 integrantes se alinean al frente en media luna. Dale Play al reproductor de abajo cuando Anthony dé la señal.',
         carol: {
           cue: 'Anthony grita al público: "¡Palmas arriba todo el Grupo Educativo Neumann para cantar nuestra historia… un, dos, tres, VA!"',
           verses: [
@@ -647,6 +648,34 @@
 
         const carolHtml = scene.carol ? `
           <div data-role="todos" class="script-line bg-gradient-to-br from-rose-50 via-white to-amber-50 border-2 border-red-200 rounded-3xl p-5 sm:p-7 space-y-5 shadow-sm print-break-avoid">
+
+            <!-- REPRODUCTOR DEL VILLANCICO (Feliz Navidad.mp3) -->
+            <div class="bg-white border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3 no-print">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 text-lg font-bold">
+                    🎵
+                  </span>
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Pista Lista para Escena 4</p>
+                    <p class="text-sm font-extrabold text-slate-900">Feliz Navidad.mp3</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="btn-carol-play" onclick="toggleCarolAudio()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer">
+                    ▶ Reproducir Villancico
+                  </button>
+                  <button onclick="restartCarolAudio()" title="Reiniciar desde el inicio" class="px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition cursor-pointer">
+                    ↺ Reiniciar
+                  </button>
+                </div>
+              </div>
+              <audio id="villancico-audio" controls preload="auto" class="w-full h-10">
+                <source src="./Feliz%20Navidad.mp3" type="audio/mpeg" />
+                Tu navegador no soporta la reproducción de audio MP3.
+              </audio>
+            </div>
+
             <div class="bg-red-600 text-white px-4 py-3 rounded-2xl text-sm font-bold text-center shadow-sm">
               ${scene.carol.cue}
             </div>
@@ -668,7 +697,7 @@
         ` : '';
 
         return `
-          <article class="space-y-3.5">
+          <article ${scene.id ? `id="${scene.id}"` : ''} class="space-y-3.5 scroll-mt-24">
             <div class="bg-white rounded-3xl border border-rose-200 shadow-sm p-5 sm:p-6 space-y-2.5 print-break-avoid">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
@@ -691,6 +720,7 @@
       }).join('');
     }
 
+    // Control de tamaño de texto
     let isLargeText = false;
     function toggleFontSize() {
       isLargeText = !isLargeText;
@@ -700,9 +730,49 @@
       btn.textContent = isLargeText ? 'Letra: Grande' : 'Letra: Normal';
     }
 
+    // Control del reproductor del Villancico
+    function toggleCarolAudio() {
+      const audio = document.getElementById('villancico-audio');
+      if (!audio) return;
+      if (audio.paused) {
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    }
+
+    function restartCarolAudio() {
+      const audio = document.getElementById('villancico-audio');
+      if (!audio) return;
+      audio.currentTime = 0;
+      audio.play();
+    }
+
+    function setupAudioEvents() {
+      const audio = document.getElementById('villancico-audio');
+      const btn = document.getElementById('btn-carol-play');
+      if (!audio || !btn) return;
+
+      audio.addEventListener('play', () => {
+        btn.textContent = '⏸ Pausar Villancico';
+        btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+        btn.classList.add('bg-amber-600', 'hover:bg-amber-700');
+      });
+
+      const resetBtn = () => {
+        btn.textContent = '▶ Reproducir Villancico';
+        btn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+        btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+      };
+
+      audio.addEventListener('pause', resetBtn);
+      audio.addEventListener('ended', resetBtn);
+    }
+
     renderCast();
     renderFilters();
     renderScript();
+    setupAudioEvents();
   </script>
 </body>
 </html>
