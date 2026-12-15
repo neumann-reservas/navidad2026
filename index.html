@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Libreto Teatral en Verso — El Milagro de la Matrícula de Navidad (Grupo 4)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fffaf5;
+      color: #1e293b;
+    }
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    .script-line {
+      transition: opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+    .script-dimmed {
+      opacity: 0.24;
+    }
+    .script-highlight {
+      box-shadow: 0 10px 25px -5px rgba(220, 38, 38, 0.14);
+    }
+    .text-large .dialogue-text {
+      font-size: 1.25rem;
+      line-height: 1.85rem;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+      }
+      .script-dimmed {
+        opacity: 1 !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+      }
+      header {
+        position: static !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-100 selection:text-red-900">
+
+  <!-- Barra Superior Clara -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-rose-100 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-red-600 text-white font-extrabold text-sm shadow-sm">
+          G4
+        </span>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-red-600">Comedia en Verso · Grupo 4</p>
+          <p class="text-sm font-bold text-slate-800 leading-tight">El Milagro de la Matrícula de Navidad</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-font-size" onclick="toggleFontSize()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition cursor-pointer">
+          Letra: Normal
+        </button>
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+          Imprimir / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- PORTADA LUMINOSA -->
+    <section class="bg-white rounded-3xl border border-rose-200 shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-br from-rose-50 via-white to-amber-50 p-6 sm:p-10 border-b border-rose-100">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full bg-red-100 border border-red-200 text-red-800 text-xs font-bold uppercase tracking-wider">
+            Cena Navideña 2026 · Grupo Educativo Neumann
+          </span>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold">
+            Teatro Dramático en Rima · ~6:00 min
+          </span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-red-800 mb-3">
+          El Milagro de la Matrícula de Navidad
+        </h1>
+        <p class="text-slate-700 text-sm sm:text-base max-w-3xl leading-relaxed">
+          Libreto cómico-dramático en verso del <strong class="text-red-700">Grupo 4</strong>: Admisión BGU, Innovación y Desarrollo, Licenciamiento Internacional y Coordinación Académica.
+        </p>
+      </div>
+
+      <!-- Criterios de Evaluación -->
+      <div class="p-5 bg-white grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-rose-50/70 p-3.5 rounded-2xl border border-rose-200/80">
+          <p class="text-[11px] font-bold uppercase text-rose-800">Actitud y Energía</p>
+          <p class="text-xl font-extrabold text-red-700">30 pts <span class="text-xs font-medium text-slate-600 block">Drama y voz fuerte</span></p>
+        </div>
+        <div class="bg-amber-50/70 p-3.5 rounded-2xl border border-amber-200/80">
+          <p class="text-[11px] font-bold uppercase text-amber-800">Creatividad</p>
+          <p class="text-xl font-extrabold text-amber-700">30 pts <span class="text-xs font-semibold text-amber-800 block">1.er desempate</span></p>
+        </div>
+        <div class="bg-sky-50/70 p-3.5 rounded-2xl border border-sky-200/80">
+          <p class="text-[11px] font-bold uppercase text-sky-800">Armonía Grupal</p>
+          <p class="text-xl font-extrabold text-blue-800">20 pts <span class="text-xs font-medium text-slate-600 block">Ritmo en equipo</span></p>
+        </div>
+        <div class="bg-emerald-50/70 p-3.5 rounded-2xl border border-emerald-200/80">
+          <p class="text-[11px] font-bold uppercase text-emerald-800">Conexión Pública</p>
+          <p class="text-xl font-extrabold text-emerald-700">20 pts <span class="text-xs font-semibold text-emerald-800 block">2.º desempate</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPARTO Y UTILERÍA -->
+    <section class="space-y-3">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-xl font-extrabold text-slate-900">1. Reparto, Vestuario y Utilería</h2>
+        <span class="text-xs font-medium text-red-700">Cada integrante brilla en su escena</span>
+      </div>
+      <div id="cast-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- FILTRO DE ENSAYO -->
+    <section class="bg-white p-4 rounded-2xl border border-rose-200/80 shadow-sm space-y-3 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-sm font-bold text-slate-900">2. Resaltar mis líneas para ensayar:</h3>
+        <span id="filter-status" class="text-xs font-medium text-slate-500">Mostrando todo el libreto</span>
+      </div>
+      <div id="filter-buttons" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <!-- GUÍA RÁPIDA -->
+    <section class="bg-amber-50 border border-amber-200 text-slate-800 rounded-2xl px-5 py-3.5 text-xs flex flex-wrap items-center gap-x-6 gap-y-2 no-print">
+      <span class="font-extrabold uppercase tracking-wider text-amber-800">Cómo recitar las rimas:</span>
+      <span><strong class="text-slate-900">Ritmo:</strong> No corran al hablar; marquen la última palabra de cada línea.</span>
+      <span><span class="italic text-red-700 font-semibold">[Corchetes]:</span> Gesto o emoción dramática.</span>
+      <span><span class="px-2 py-0.5 rounded bg-white border border-amber-300 font-semibold text-slate-700">ACCIÓN:</span> Movimiento en escena.</span>
+    </section>
+
+    <!-- LIBRETO POR ESCENAS -->
+    <section id="script-container" class="space-y-10"></section>
+
+    <!-- CONSEJOS DE ACTUACIÓN -->
+    <section class="bg-emerald-50 border border-emerald-200 rounded-3xl p-6 print-break-avoid">
+      <h3 class="text-lg font-extrabold text-emerald-950 mb-3">Secretos para ganar los 100 puntos</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
+        <div class="bg-white p-4 rounded-2xl border border-emerald-200">
+          <strong class="block text-red-700 mb-1">1. El chiste de la clínica y várices</strong>
+          Cuando Asesora 2 diga <em>"¿Acaso doctora soy?!"</em>, pongan cara de indignación total y esperen la risa del público antes de seguir.
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-emerald-200">
+          <strong class="block text-amber-700 mb-1">2. El grito de "¡PUM!"</strong>
+          Cuando la Asesora de BGU y el Lead cierren la matrícula, todo el grupo debe gritar <strong>"¡PUM!"</strong> al mismo tiempo dando un golpe en el aire.
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-emerald-200">
+          <strong class="block text-emerald-700 mb-1">3. Mirar al jurado en el coro</strong>
+          En el villancico final, sonrían directo a las mesas de los directivos e invítenlos con las palmas a cantar y aplaudir con ustedes.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const AVATARS = {
+      admision: `<svg viewBox="0 0 80 80" class="w-full h-full"><circle cx="40" cy="40" r="40" fill="#FEE2E2"/><path d="M22 44C22 27 30 20 40 20C50 20 58 27 58 44V56H22V44Z" fill="#1E293B"/><path d="M18 74C18 61 27 54 40 54C53 54 62 61 62 74H18Z" fill="#B91C1C"/><path d="M35 54L40 66L45 54H35Z" fill="#FFFFFF"/><circle cx="40" cy="40" r="13" fill="#FDBA74"/><circle cx="35.5" cy="39" r="1.6" fill="#1E293B"/><circle cx="44.5" cy="39" r="1.6" fill="#1E293B"/><path d="M35.5 44.5C37 46.8 43 46.8 44.5 44.5" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/><path d="M28 27C31 16 44 13 53 22L57 27H28Z" fill="#DC2626"/><rect x="26" y="25" width="28" height="5" rx="2.5" fill="#FFFFFF"/><circle cx="57" cy="24" r="3.5" fill="#FFFFFF"/></svg>`,
+      innovacion: `<svg viewBox="0 0 80 80" class="w-full h-full"><circle cx="40" cy="40" r="40" fill="#DBEAFE"/><path d="M18 74C18 61 27 54 40 54C53 54 62 61 62 74H18Z" fill="#1E3A8A"/><path d="M34 54L40 62L46 54H34Z" fill="#93C5FD"/><circle cx="40" cy="40" r="13" fill="#FDBA74"/><path d="M27 36C27 29 33 25 40 25C47 25 53 29 53 36" fill="#1E293B"/><circle cx="35.5" cy="39" r="1.6" fill="#1E293B"/><circle cx="44.5" cy="39" r="1.6" fill="#1E293B"/><path d="M35 44C37 47 43 47 45 44" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/><path d="M27 28C30 16 45 13 54 22L58 27H27Z" fill="#DC2626"/><rect x="25" y="25" width="30" height="5" rx="2.5" fill="#FFFFFF"/><circle cx="58" cy="24" r="3.5" fill="#FFFFFF"/></svg>`,
+      antonela: `<svg viewBox="0 0 80 80" class="w-full h-full"><circle cx="40" cy="40" r="40" fill="#FEF3C7"/><line x1="40" y1="12" x2="40" y2="21" stroke="#475569" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="11" r="4" fill="#EF4444"/><rect x="20" y="54" width="40" height="22" rx="6" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/><rect x="22" y="22" width="36" height="28" rx="7" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/><rect x="26" y="27" width="28" height="18" rx="4" fill="#0F172A"/><circle cx="34" cy="34" r="2.5" fill="#4ADE80"/><circle cx="46" cy="34" r="2.5" fill="#4ADE80"/><path d="M34 39.5C36 42 44 42 46 39.5" stroke="#4ADE80" stroke-width="2" stroke-linecap="round"/><path d="M23 23L31 13L41 21L23 23Z" fill="#DC2626"/><circle cx="31" cy="12" r="2.8" fill="#FFFFFF"/></svg>`,
+      maria: `<svg viewBox="0 0 80 80" class="w-full h-full"><circle cx="40" cy="40" r="40" fill="#FEF9C3"/><path d="M23 42C23 27 31 21 40 21C49 21 57 27 57 42V55H23V42Z" fill="#334155"/><path d="M18 74C18 61 27 54 40 54C53 54 62 61 62 74H18Z" fill="#0F172A"/><path d="M35 54L40 65L45 54H35Z" fill="#FBBF24"/><circle cx="40" cy="40" r="13" fill="#FDBA74"/><rect x="30" y="36" width="8" height="6" rx="2" stroke="#1E293B" stroke-width="1.8" fill="white" fill-opacity="0.3"/><rect x="42" y="36" width="8" height="6" rx="2" stroke="#1E293B" stroke-width="1.8" fill="white" fill-opacity="0.3"/><line x1="38" y1="39" x2="42" y2="39" stroke="#1E293B" stroke-width="1.8"/><path d="M36 45.5C38 47.5 42 47.5 44 45.5" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/></svg>`,
+      rosy: `<svg viewBox="0 0 80 80" class="w-full h-full"><circle cx="40" cy="40" r="40" fill="#DCFCE7"/><path d="M22 43C22 27 30 20 40 20C50 20 58 27 58 43V55H22V43Z" fill="#451A03"/><path d="M18 74C18 61 27 54 40 54C53 54 62 61 62 74H18Z" fill="#047857"/><path d="M35 54L40 65L45 54H35Z" fill="#ECFDF5"/><circle cx="40" cy="40" r="13" fill="#FDBA74"/><circle cx="35.5" cy="39" r="1.6" fill="#1E293B"/><circle cx="44.5" cy="39" r="1.6" fill="#1E293B"/><path d="M35 44C37 47 43 47 45 44" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/></svg>`,
+      lead: `<svg viewBox="0 0 80 80" class="w-full h-full"><circle cx="40" cy="40" r="40" fill="#E0E7FF"/><path d="M18 74C18 61 27 54 40 54C53 54 62 61 62 74H18Z" fill="#334155"/><rect x="29" y="51" width="22" height="7" rx="3.5" fill="#DC2626"/><circle cx="40" cy="39" r="13" fill="#FDBA74"/><path d="M27 35C27 28 33 24 40 24C47 24 53 28 53 35" fill="#0F172A"/><circle cx="35.5" cy="38" r="1.6" fill="#1E293B"/><circle cx="44.5" cy="38" r="1.6" fill="#1E293B"/><path d="M35.5 43.5C37.5 46 42.5 46 44.5 43.5" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/></svg>`,
+      todos: `<svg viewBox="0 0 80 80" class="w-full h-full"><circle cx="40" cy="40" r="40" fill="#FFE4E6"/><circle cx="26" cy="38" r="8" fill="#FDBA74"/><circle cx="54" cy="38" r="8" fill="#FDBA74"/><circle cx="40" cy="34" r="10" fill="#FDBA74"/><path d="M14 68C14 58 20 53 26 53C32 53 36 58 36 68H14Z" fill="#1E3A8A"/><path d="M44 68C44 58 48 53 54 53C60 53 66 58 66 68H44Z" fill="#047857"/><path d="M26 70C26 57 32 50 40 50C48 50 54 57 54 70H26Z" fill="#DC2626"/></svg>`
+    };
+
+    const ROLE_COLORS = {
+      admision: 'border-l-red-500',
+      innovacion: 'border-l-blue-600',
+      antonela: 'border-l-amber-500',
+      lead: 'border-l-indigo-500',
+      maria: 'border-l-yellow-500',
+      rosy: 'border-l-emerald-600',
+      todos: 'border-l-rose-500'
+    };
+
+    const CAST = [
+      { id: 'admision', name: 'Admisión BGU (Asesoras 1, 2 y 3)', area: 'Cierre de Ventas BGU', props: 'Blazer rojo o polo BGU, gorro de Santa/reno, celulares, contrato y lapicero gigante.' },
+      { id: 'innovacion', name: 'Innovación y Desarrollo', area: 'Soporte y Automatización', props: 'Camisa azul BGU, gorro navideño, laptop/tablet y cartel de "ALERTA DE SISTEMA".' },
+      { id: 'antonela', name: 'Antonela (La IA Navideña)', area: 'Bot que entretiene al Lead', props: 'Caja de robot con luces, antena, carita feliz, gorro navideño y varios brochures.' },
+      { id: 'lead', name: 'El Lead (Futuro Alumno)', area: 'Cliente que casi se va', props: 'Bufanda, cara de impaciencia y un cartel: "Quiero mi Maestría / Doctorado".' },
+      { id: 'maria', name: 'María (Licenciamiento)', area: 'Auditoría y Calidad DEAC', props: 'Tenida formal, gafas de inspectora, lupa y sello gigante dorado: "VALIDADO DEAC".' },
+      { id: 'rosy', name: 'Rosy (Coord. Académica)', area: 'Hada Madrina de Docentes', props: 'Blazer verde o chalina navideña y varita mágica con estrella dorada.' }
+    ];
+
+    // =========================================================================
+    // LIBRETO TEATRAL EN VERSO (CON CHISTE DE PRÉSTAMOS / VÁRICES / CLÍNICA)
+    // =========================================================================
+    const SCENES = [
+      {
+        num: 1,
+        time: '0:00 – 1:40',
+        title: 'ACTO I: ¡Sin asignación y nos confunden con clínica!',
+        area: 'Admisión BGU',
+        setting: 'Lado izquierdo. Tres sillas frente al público. Las 3 asesoras actualizan sus pantallas una y otra vez con cara de angustia extrema de telenovela.',
+        beats: [
+          { type: 'action', text: 'Las 3 asesoras presionan F5 en el aire mirando sus celulares y gritan juntas: "¡CERO! ¡OTRA VEZ CERO!"' },
+          {
+            role: 'admision',
+            speaker: 'Asesora 1',
+            tone: 'De pie, mano en la frente con dramatismo extremo',
+            lines: [
+              '“¡Escuchen todas, qué desesperación!',
+              '¡Ya llegaron los leads, pero no hay asignación!',
+              '¡Es Nochebuena, el reloj no perdona,',
+              'y ver la bandeja vacía… ¡ya me desmorona!”'
+            ]
+          },
+          {
+            role: 'admision',
+            speaker: 'Asesora 2',
+            tone: 'Mirando su celular con indignación cómica y casi llorando',
+            lines: [
+              '“¡Y encima, compañeras, qué terrible condena!',
+              '¡Los leads que nos llegan me dan mucha pena!',
+              '¡Me piden PRÉSTAMOS, preguntan por VÁRICES hoy…',
+              '¡Piensan que somos CLÍNICA! ¡¿Acaso doctora soy?!”'
+            ]
+          },
+          { type: 'pause', text: 'PAUSA DE RISAS (2 segundos: Asesora 2 mira indignada al público con el celular en la mano)' },
+          {
+            role: 'admision',
+            speaker: 'Asesora 3',
+            tone: 'Temblando y abrazándose como si tuviera frío polar',
+            lines: [
+              '“¡Yo miro el sistema con miedo y terror:',
+              'veo leads en la puerta… ¡y ni un asesor!',
+              'Marketing cumple, nos manda leads al cien,',
+              'pero el CRM dormido… ¡no los suelta, qué estrés!”'
+            ]
+          },
+          {
+            role: 'admision',
+            speaker: 'Asesora 1',
+            tone: 'Arrodillándose y levantando las manos al cielo',
+            lines: [
+              '“¡Cielo santo, escucha esta triste canción!',
+              '¡Se trabó en diciembre la automatización!',
+              '¡Que alguien nos salve de este apagón,',
+              'antes que el Grinch… ¡se coma nuestro panetón!”'
+            ]
+          }
+        ]
+      },
+      {
+        num: 2,
+        time: '1:40 – 3:40',
+        title: 'ACTO II: Falla el sistema, Antonela entretiene… ¡y PUM! Cierra BGU',
+        area: 'Innovación + Antonela IA + El Lead + Asesora BGU',
+        setting: 'Entra Innovación corriendo en pánico con su laptop abierta. Al lado derecho entra El Lead mirando su reloj muy molesto y queriendo irse.',
+        beats: [
+          {
+            role: 'innovacion',
+            speaker: 'Líder de Innovación',
+            tone: 'Corriendo al centro, agitado como noticiero de emergencia',
+            lines: [
+              '“¡Alerta roja! ¡Paren el llanto y la emoción!',
+              '¡Los leads ya llegaron… pero falló la automatización!',
+              '¡Se trabó el servidor, no asignó al asesor,',
+              'y aquel lead tan valioso… ¡se nos va con rencor!”'
+            ]
+          },
+          {
+            role: 'lead',
+            speaker: 'El Lead',
+            tone: 'Caminando hacia la salida muy molesto y dramático',
+            lines: [
+              '“¡Me voy! ¡Me rindo! ¡Nadie me atendió!',
+              '¡Dejé mis datos temprano y el viento se los llevó!',
+              '¡Quería mi Maestría, quería mi Doctorado,',
+              'pero aquí ni un saludo… ¡me han regalado!”'
+            ]
+          },
+          {
+            role: 'innovacion',
+            speaker: 'Líder de Innovación',
+            tone: 'Señalando desesperado mientras teclea a toda velocidad',
+            lines: [
+              '“¡No lo dejen irse, que vale un millón!',
+              '¡Yo arreglo este código… denme un empujón!',
+              '¡Mientras conecto los cables de este servidor,',
+              'salta, ANTONELA… ¡entretén al señor!”'
+            ]
+          },
+          {
+            role: 'todos',
+            speaker: 'Todo el Grupo 4',
+            tone: 'Gritando con suspenso y energía',
+            lines: [
+              '“¡ANTONELLA, AL RESCATE!”'
+            ]
+          },
+          {
+            role: 'antonela',
+            speaker: 'Antonela (Bot IA)',
+            tone: 'Salta frente al Lead tapándole la salida, bailando como robot feliz',
+            lines: [
+              '“¡Bip, bop, alto humano! ¡No cruces la puerta!',
+              '¡Aquí Antonela te mantiene despierta!',
+              '¡La automatización tuvo un pequeño resfrío,',
+              'pero yo te entretengo y te quito ese frío!',
+              '¿Qué le dice un Doctorado a una Maestría en Navidad?',
+              '¡‘Tú pones la fiesta y yo el nivel mundial’! ¡Bip, bop!',
+              '¡Ten un brochure, ten otro montón,',
+              'que mientras te ríes… ¡llega Admisión!”'
+            ]
+          },
+          { type: 'action', text: 'ACCIÓN: Antonela le pone 4 brochures en las manos al Lead y le da un abrazo robótico tieso. El Lead intenta escapar pero se termina riendo.' },
+          { type: 'pause', text: 'PAUSA DE RISAS (2 segundos mirando al público)' },
+          {
+            role: 'lead',
+            speaker: 'El Lead',
+            tone: 'Muerto de risa pero impaciente',
+            lines: [
+              '“¡Jajaja! ¡Este robot está loco de atar!',
+              '¡Me llena de hojas y me quiere abrazar!',
+              '¡Me hiciste reír, robot tan genial…',
+              'pero dime la verdad: ¿quién me atiende al final?”'
+            ]
+          },
+          {
+            role: 'admision',
+            speaker: 'Asesora de BGU (Asesora 1)',
+            tone: 'Entra triunfal al centro como heroína de película, empujando suavemente a Antonela',
+            lines: [
+              '“¡Apártense todos, que aquí llegó BGU!',
+              '¡Gracias, Antonela, por tu gran actitud!',
+              '¡Si el flujo se duerme o falla el botón,',
+              'aquí entra la fuerza de nuestra Admisión!”'
+            ]
+          },
+          {
+            role: 'admision',
+            speaker: 'Asesora de BGU (Asesora 2)',
+            tone: 'Se acerca al Lead feliz y aliviada, guiñando un ojo al público',
+            lines: [
+              '“¡Por fin un cliente que sabe a dónde va,',
+              'que no pide préstamo ni clínica acá!',
+              '¡Escúcheme bien, futuro graduado:',
+              'su éxito empieza hoy a nuestro lado!',
+              '¡Docentes de lujo, prestigio internacional,',
+              'dígame ya… ¿firma su sueño o espera otro año igual?”'
+            ]
+          },
+          {
+            role: 'lead',
+            speaker: 'El Lead',
+            tone: 'Conmovido, suelta la bufanda, agarra el lapicero gigante y firma en el aire',
+            lines: [
+              '“¡Con tanta pasión ya me hiciste vibrar!',
+              '¡Antonela me hizo reír sin parar,',
+              'y la asesora de BGU me acaba de convencer!',
+              '¡PUM! ¡Me matriculo… ¡hoy voy a crecer!”'
+            ]
+          },
+          {
+            role: 'todos',
+            speaker: 'Todo el Grupo 4',
+            tone: 'Dando un golpe fuerte en el aire todos juntos',
+            lines: [
+              '“¡PUM! ¡VENTA CERRADA! ¡VIVA BGU!”'
+            ]
+          }
+        ]
+      },
+      {
+        num: 3,
+        time: '3:40 – 4:50',
+        title: 'ACTO III: El Sustazo de María (DEAC) y la Magia de Rosy',
+        area: 'Licenciamiento Internacional + Coordinación Académica',
+        setting: 'Mientras todos celebran el cierre, entra María con paso firme y cara de jueza severa. Todo el grupo se paraliza al instante.',
+        beats: [
+          {
+            role: 'maria',
+            speaker: 'María (Licenciamiento)',
+            tone: 'Voz potente de autoridad máxima, deteniendo la fiesta',
+            lines: [
+              '“¡ALTOOOOO AHÍ! ¡Congelados en su lugar!',
+              '¡Suelten ese panetón, nadie vaya a brindar!',
+              '¡Me llegó el chisme que el sistema falló!',
+              '¿Cómo cerraron venta? ¡Eso lo audito yo!',
+              '¡Soy María de DEAC, la regla y el rigor,',
+              'si falta un papel… ¡se acaba el amor!”'
+            ]
+          },
+          { type: 'action', text: 'ACCIÓN DRAMÁTICA: Todos quedan congelados en poses de susto cómico mientras María inspecciona el contrato con su lupa gigante.' },
+          {
+            role: 'admision',
+            speaker: 'Asesora 3',
+            tone: 'Sin moverse de su pose congelada, susurrando muerta de miedo',
+            lines: [
+              '“¡Ay, María, no nos quites la cena por favor!',
+              '¡Lo hicimos manual, pero con todo el amor!”'
+            ]
+          },
+          {
+            role: 'maria',
+            speaker: 'María (Licenciamiento)',
+            tone: 'Pone cara de suspenso terrible… y de pronto sonríe gigante golpeando el aire con el sello: ¡PUM!',
+            lines: [
+              '“¡A ver… registro, evidencia y control!',
+              '¡Esto brilla más que los rayos del sol!',
+              '¡Aunque el flujo falló, cumplieron al cien!',
+              '¡VALIDADO POR LA DEAC! ¡Lo hicieron muy bien!”'
+            ]
+          },
+          {
+            role: 'todos',
+            speaker: 'Todo el Grupo 4',
+            tone: 'Suspirando aliviados y abrazándose felices',
+            lines: [
+              '“¡VIVAAAA! ¡PASAMOS LA AUDITORÍA!”'
+            ]
+          },
+          {
+            role: 'rosy',
+            speaker: 'Rosy (Coordinación Académica)',
+            tone: 'Entra majestuosa girando su varita mágica de estrella dorada',
+            lines: [
+              '“¡Un momento, equipo, falta el toque final!',
+              '¡Ya tienen matrícula y sello mundial!',
+              '¡Con mi varita invoco, con gran corazón,',
+              'a los mejores docentes de toda la nación!',
+              '¡Que empiece la clase, que brille el saber,',
+              'porque en BGU… ¡nadie deja de crecer!”'
+            ]
+          },
+          { type: 'action', text: 'ACCIÓN: Rosy agita la varita tres veces alrededor del Lead y todo el grupo hace una pose triunfal mirando al jurado.' }
+        ]
+      },
+      {
+        num: 4,
+        time: '4:50 – 6:05',
+        title: 'GRAN FINAL: Villancico Poético de Grupo 4',
+        area: 'Todo el Grupo 4 + Participación del Salón',
+        setting: 'Todo el grupo se alinea al frente en media luna. Marcan el ritmo de "Navidad, Navidad" (Jingle Bells) con palmas bien fuertes e invitan al jurado a aplaudir.',
+        carol: {
+          cue: 'Líder de Innovación grita al público: "¡Palmas arriba todo el Grupo Educativo Neumann para cantar nuestra historia… un, dos, tres, VA!"',
+          verses: [
+            {
+              title: 'Estrofa 1 (La falla del sistema)',
+              lines: [
+                'Llegaron ya los leads, llegaron ya los leads,',
+                'pero algo falló,',
+                'la automatización',
+                '¡al asesor no asignó! (¡OH NO!)'
+              ]
+            },
+            {
+              title: 'Estrofa 2 (Antonela salva el momento)',
+              lines: [
+                'Admisión lloró,',
+                '¡casi se desmayó!,',
+                'pero Antonela al frente',
+                '¡al lead entretuvo hoy! (¡BIP BOP!)'
+              ]
+            },
+            {
+              title: 'Estrofa 3 (El cierre de BGU)',
+              lines: [
+                'La asesora entró,',
+                'con magia convenció,',
+                '¡y PUM cerró la venta,',
+                'la meta se cumplió! (¡PUM!)'
+              ]
+            },
+            {
+              title: 'Estrofa 4 (María y Rosy)',
+              lines: [
+                'María auditó,',
+                'la DEAC aprobó,',
+                'y Rosy con sus profes',
+                '¡el milagro completó! (¡HEY!)'
+              ]
+            },
+            {
+              title: 'Coro Final (Mirando directo al jurado)',
+              highlight: true,
+              lines: [
+                '¡Navidad, Navidad, en la BGU!',
+                'Si falla el sistema, ¡lo arreglamos tú y yo!',
+                '¡Navidad, Navidad, júzguennos con amor!',
+                '¡Que el Grupo Cuatro unido es el ganador! (¡HEY!)'
+              ]
+            }
+          ],
+          finale: 'REMATE FINAL: Al cantar "¡es el ganador!", despliegan el cartel gigante que dice "¡FELIZ NAVIDAD GRUPO EDUCATIVO NEUMANN!", lanzan serpentinas/confeti al aire y hacen una reverencia profunda gritando juntos: "¡FELIZ NAVIDAD!"'
+        }
+      }
+    ];
+
+    function renderCast() {
+      document.getElementById('cast-grid').innerHTML = CAST.map(c => `
+        <div class="bg-white p-4 rounded-2xl border border-rose-100 shadow-sm flex items-start gap-3 print-break-avoid">
+          <div class="w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-rose-100">${AVATARS[c.id]}</div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wide text-red-600">${c.area}</p>
+            <h3 class="text-sm font-bold text-slate-900">${c.name}</h3>
+            <p class="text-xs text-slate-600 mt-1">${c.props}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const FILTERS = [
+      { id: 'all', label: 'Todos' },
+      { id: 'admision', label: 'Admisión BGU' },
+      { id: 'innovacion', label: 'Innovación' },
+      { id: 'antonela', label: 'Antonela IA' },
+      { id: 'lead', label: 'El Lead' },
+      { id: 'maria', label: 'María (DEAC)' },
+      { id: 'rosy', label: 'Rosy (Académica)' }
+    ];
+    let activeFilter = 'all';
+
+    function renderFilters() {
+      document.getElementById('filter-buttons').innerHTML = FILTERS.map(f => `
+        <button onclick="setFilter('${f.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer border ${
+          activeFilter === f.id
+            ? 'bg-red-600 text-white border-red-600 shadow-sm'
+            : 'bg-rose-50/50 hover:bg-rose-50 text-slate-700 border-rose-200/80'
+        }">${f.label}</button>
+      `).join('');
+    }
+
+    function setFilter(id) {
+      activeFilter = id;
+      renderFilters();
+      const lines = document.querySelectorAll('[data-role]');
+      let count = 0;
+      lines.forEach(el => {
+        const r = el.getAttribute('data-role');
+        if (id === 'all') {
+          el.classList.remove('script-dimmed', 'script-highlight');
+        } else if (r === id || r === 'todos') {
+          el.classList.remove('script-dimmed');
+          el.classList.add('script-highlight');
+          count++;
+        } else {
+          el.classList.add('script-dimmed');
+          el.classList.remove('script-highlight');
+        }
+      });
+      document.getElementById('filter-status').textContent = id === 'all'
+        ? 'Mostrando todo el libreto'
+        : `Resaltando tus líneas (${count} intervenciones)`;
+    }
+
+    function renderScript() {
+      document.getElementById('script-container').innerHTML = SCENES.map(scene => {
+        const beatsHtml = (scene.beats || []).map(b => {
+          if (b.type === 'action') {
+            return `
+              <div class="bg-sky-50 border border-sky-200 text-sky-950 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium">
+                <span class="font-extrabold uppercase tracking-wider text-sky-800 mr-1.5">ACCIÓN:</span> ${b.text}
+              </div>
+            `;
+          }
+          if (b.type === 'pause') {
+            return `
+              <div class="bg-amber-100 border border-amber-300 text-amber-950 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wide text-center">
+                ${b.text}
+              </div>
+            `;
+          }
+          return `
+            <div data-role="${b.role}" class="script-line bg-white rounded-2xl border border-rose-100 border-l-4 ${ROLE_COLORS[b.role] || 'border-l-red-500'} p-4 sm:p-5 flex items-start gap-3.5 shadow-sm print-break-avoid">
+              <div class="w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-slate-100 mt-0.5">
+                ${AVATARS[b.role] || AVATARS.todos}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-baseline gap-2 mb-1.5">
+                  <span class="text-sm font-extrabold uppercase tracking-wide text-slate-900">${b.speaker}</span>
+                  <span class="text-xs italic text-red-600 font-semibold">[${b.tone}]</span>
+                </div>
+                <div class="dialogue-text space-y-0.5 text-base sm:text-lg font-medium text-slate-800 leading-relaxed">
+                  ${b.lines.map(l => `<p>${l}</p>`).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const carolHtml = scene.carol ? `
+          <div data-role="todos" class="script-line bg-gradient-to-br from-rose-50 via-white to-amber-50 border-2 border-red-200 rounded-3xl p-5 sm:p-7 space-y-5 shadow-sm print-break-avoid">
+            <div class="bg-red-600 text-white px-4 py-3 rounded-2xl text-sm font-bold text-center shadow-sm">
+              ${scene.carol.cue}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${scene.carol.verses.map(v => `
+                <div class="p-4 sm:p-5 rounded-2xl ${v.highlight ? 'bg-red-600 text-white shadow-md md:col-span-2 text-center' : 'bg-white border border-rose-200 text-slate-800'}">
+                  <p class="text-xs font-extrabold uppercase tracking-wider ${v.highlight ? 'text-amber-200' : 'text-red-600'} mb-2">${v.title}</p>
+                  <div class="space-y-1 text-base sm:text-lg font-bold leading-snug">
+                    ${v.lines.map(l => `<p>${l}</p>`).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="bg-amber-100 border border-amber-300 text-amber-950 p-4 rounded-2xl text-sm leading-relaxed">
+              <span class="inline-block px-2.5 py-0.5 rounded-lg bg-red-600 text-white font-extrabold text-xs uppercase mr-2">Cierre Explosivo</span>
+              ${scene.carol.finale}
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <article class="space-y-3.5">
+            <div class="bg-white rounded-3xl border border-rose-200 shadow-sm p-5 sm:p-6 space-y-2.5 print-break-avoid">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-xl bg-red-600 text-white text-xs font-extrabold uppercase">Escena ${scene.num}</span>
+                  <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">${scene.time}</span>
+                </div>
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">${scene.area}</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">${scene.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-700 bg-rose-50/60 p-3 rounded-xl border border-rose-100">
+                <strong class="text-red-800">Escenografía y entrada:</strong> ${scene.setting}
+              </p>
+            </div>
+            <div class="space-y-3 sm:pl-4 sm:border-l-2 sm:border-rose-200">
+              ${beatsHtml}
+              ${carolHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    let isLargeText = false;
+    function toggleFontSize() {
+      isLargeText = !isLargeText;
+      const main = document.getElementById('main-content');
+      const btn = document.getElementById('btn-font-size');
+      main.classList.toggle('text-large', isLargeText);
+      btn.textContent = isLargeText ? 'Letra: Grande' : 'Letra: Normal';
+    }
+
+    renderCast();
+    renderFilters();
+    renderScript();
+  </script>
+</body>
+</html>
